@@ -27,12 +27,15 @@ case "$PROFILE" in
     retail)
         MODULES="base_setup,mail,contacts,portal,product,account,stock,point_of_sale,barcodes"
         ;;
+    gas-store)
+        MODULES="base_setup,mail,contacts,portal,product,sales_team,account,crm,stock,point_of_sale,barcodes,sale_stock"
+        ;;
     minimal)
         MODULES="base_setup,mail,contacts,portal,product,sales_team,account"
         ;;
     *)
         echo -e "${RED}Error: Unknown profile '$PROFILE'${NC}"
-        echo "Available: service, product, retail, minimal"
+        echo "Available: service, product, retail, gas-store, minimal"
         exit 1
         ;;
 esac

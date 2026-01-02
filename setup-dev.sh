@@ -26,6 +26,7 @@ declare -A PROFILES
 PROFILES[service]="base_setup,mail,contacts,portal,product,sales_team,account,crm,project,project_timesheet,analytic,sale"
 PROFILES[product]="base_setup,mail,contacts,portal,product,sales_team,account,crm,stock,sale_stock,delivery,purchase"
 PROFILES[retail]="base_setup,mail,contacts,portal,product,account,stock,point_of_sale,barcodes"
+PROFILES[gas-store]="base_setup,mail,contacts,portal,product,sales_team,account,crm,stock,point_of_sale,barcodes,sale_stock"
 PROFILES[minimal]="base_setup,mail,contacts,portal,product,sales_team,account"
 
 # Default profile
@@ -34,7 +35,7 @@ PROFILE="${1:-minimal}"
 # Validate profile
 if [[ ! -v "PROFILES[$PROFILE]" ]]; then
     echo -e "${RED}Error: Unknown profile '$PROFILE'${NC}"
-    echo -e "${YELLOW}Available profiles: service, product, retail, minimal${NC}"
+    echo -e "${YELLOW}Available profiles: service, product, retail, gas-store, minimal${NC}"
     exit 1
 fi
 

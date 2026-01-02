@@ -16,7 +16,6 @@ services:
       - PASSWORD=${DB_PASSWORD:-odoo}
       - DATABASE=postgres
     volumes:
-      - ./odoo-src:/mnt/odoo-src:ro
       - ./addons-custom:/mnt/extra-addons
       - ./etc/odoo.conf:/etc/odoo/odoo.conf:ro
       - odoo-data:/var/lib/odoo
@@ -24,13 +23,8 @@ services:
       odoo
       -d ${DB_NAME:-odoo_smallbiz}
       -i ${MODULES:-base_setup,mail,contacts,portal,product,sales_team,account}
-      --addons-path=/mnt/odoo-src/addons,/mnt/extra-addons
-      --http-port=8069
-      --without-demo=all
-      --db_host=db
-      --db_port=5432
-      --db_user=odoo
-      --db_password=${DB_PASSWORD:-odoo}
+      --addons-path=/usr/lib/python3/dist-packages/odoo/addons
+      --without-demo=True
     restart: unless-stopped
 
   db:
