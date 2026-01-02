@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  odoo:
+    image: odoo:19.0
+    container_name: odoo_smallbiz
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+      - "8072:8072"
+    environment:
+      - HOST=db
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD=${DB_PASSWORD:-odoo}
+      - DATABASE=postgres
+    volumes:
+      - ./odoo-src:/mnt/odoo-src:ro
+      - ./addons-custom:/mnt/extra-addons
+      - ./etc/odoo.conf:/etc/odoo/odoo.conf:ro
+      - odoo-data:/var/lib/odoo
+    command: >
+      odoo
+      -d ${DB_NAME:-odoo_smallbiz}
+      -i ${MODULES:-base_setup,mail,contacts,portal,product,sales_team,account}
+      --addons-path=/mnt/odoo-src/addons,/mnt/extra-addons
+      --http-port=8069
+      --without-demo=all
+      --db_host=db
+      --db_port=5432
+      --db_user=odoo
+      --db_password=${DB_PASSWORD:-odoo}
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: odoo_db
+    environment:
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-odoo}
+      - POSTGRES_DB=postgres
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  odoo-data:
+  db-data:
+
+networks:
+  default:
+    name: odoo_network
